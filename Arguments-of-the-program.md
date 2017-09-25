@@ -6,30 +6,22 @@ Once the program has been compiled, the following command gives the complete lis
 $ ./LaBGen-OF-cli --help
 ```
 
-The syntax used to provide the path of the input video sequence is the same one used by the OpenCV library. Thus, for instance, one can generate a stationary background image for the IBMtest2 sequence of the [SBI dataset](http://sbmi2015.na.icar.cnr.it/SBIdataset.html) [[4](#references)] with *(A, S, N, P) = (MoG Z., 5, 3, 1)* as follows:
+The syntax used to provide the path of the input video sequence is the same one used by the OpenCV library. Thus, for instance, one can generate a stationary background image for the IBMtest2 sequence of the [SBI dataset](http://sbmi2015.na.icar.cnr.it/SBIdataset.html) with *(A, S, N, P,T) = (DeepFlow, 119, 8, 3, 0.04)* as follows:
 
 ```
-$ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -a mog_zivkovic -s 5 -n 3 -p 1
+$ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -a deep_flow -s 119 -n 8 -p 3 -t 4
 ```
 
-One can directly use the default set of parameters with the `-d` option:
+The following strings are accepted with the `-a` option: `deep_flow`, `sparse_to_dense` (Lucas-Kanade), `dis_flow`, `farneback`, `simple_flow`, `dual_tvl1`. One can directly use the default set of parameters with the `-d` option:
 
 ```
 $ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -d
 ```
 
-and the universal set of parameters with the `-u` option and a chosen background subtraction algorithm given with the `-a` option:
-
-```
-$ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -u -a frame_difference
-```
-
-The following strings are accepted with the `-a` option: `frame_difference`, `mog_grimson`, `mog_zivkovic`, `pfinder`, `lbp`, `som_adaptive`, `vumeter`, `kde`, `sigma_delta`, `subsense`.
-
 One can observe the processing performed by LaBGen-OF in a graphical window by adding the `-v` option:
 
 ```
-$ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -u -a frame_difference -v
+$ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -d -v
 ```
 
 With this last option, **the processing will be significantly slower** as an estimation of the stationary background is generated after each frame in the corresponding window. Here is an example of the execution of the program with the `-v` option:
@@ -43,7 +35,7 @@ By default, all the items to observe are gathered in a unique window. If, for an
 It is possible to customize the width and height of an image to visualize. For instance, using the options `-w` (to set the width) and `-h` (to set the height), one is able to resize each image to display in 400x400:
 
 ```
-$ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -u -a frame_difference -v -w 400 -h 400
+$ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -d -v -w 400 -h 400
 ```
 
 ![Screenshot 400x400](https://github.com/benlaug/labgen-of/blob/master/.readme/screenshot-400_400.png)
@@ -55,7 +47,7 @@ By adding the `-k` option, the aspect ratio is kept:
 Last but not least, one is able to record the processing in a video file using the MJPEG codec embedded in an AVI container. The `-r` record option takes two arguments. The first one is the path of the recorded video file, the second one (which is optional) is the recording frame rate (set by default to 15 fps). Thus, using the following command, the processing is recorded at 15 fps:
 
 ```
-$ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -u -a frame_difference -r path_to_recorded_video.avi
+$ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -d -r path_to_recorded_video.avi
 ```
 
 while it is recorded at 26 fps using the following one:
