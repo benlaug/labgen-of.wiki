@@ -58,4 +58,4 @@ $ ./LaBGen-OF-cli -i path_to_IBMtest2/IBMtest2_%6d.png -o my_output_path -u -a f
 
 Note that the options `-w` (set width), `-h` (set height), `-k` (keep aspect ratio), and `-r` (record) cannot be used with split windows (`-l`). It is not mandatory to enable visualization to record a video file. Furthermore, the `-r` (record) option can be combined with `-w` (width), `-h` (height), and `-k` (keep aspect ratio).
 
-Finally, one can use the `-t` option to define (in ms) the time to wait between the processing of two frames when the visualization is enabled (this options has no impact on recording). This time is given to the `waitKey()` function of OpenCV. Consequently, the option `-t 0` means that you have to press any key to process the next frame. By default, the time is defined to 1 ms.
+Finally, one can use the `-u` option to define (in ms) the time to wait between the processing of two frames when the visualization is enabled (this options has no impact on recording). This time is given to the `waitKey()` function of OpenCV. Consequently, the option `-u 0` means that you have to press any key to process the next frame. By default, the time is defined to 1 ms.
